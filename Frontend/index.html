@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ask a question and get a short AI summary with source links.">
+    <title>Student Research Assistant</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#question">Skip to the question box</a>
+
+    <header class="site-header">
+        <h1>Student Research Assistant</h1>
+        <p class="tagline">Ask a question and get a short summary with source links.</p>
+    </header>
+
+    <main>
+        <!--The Question form-->
+        <section class="card" aria-labelledby="ask-heading">
+            <h2 id="ask-heading">Ask a question</h2>
+            <form id="research-form">
+                <label for="question">Your research question</label>
+                <textarea id="question" name="question" rows="4" minlength="3" maxlength="500" required
+                    placeholder="Example: How do AI engineers work?"></textarea>
+                <button id="research-button" class="button button-primary" type="submit">Research</button>
+            </form>
+            <!--Processing output which will display messages such as "searching"-->
+            <p id="status" class="status" role="status"></p>
+        </section>
+
+        <!--Results area-->
+        <section id="results" class="card" aria-labelledby="results-heading" hidden>
+            <h2 id="results-heading">Results</h2>
+            <p class="notice">AI can make mistakes. Open the sources and check the claims yourself.</p>
+            <h3>Summary</h3>
+            <div id="summary" class="summary"></div>
+            <h3>Sources</h3>
+            <ol id="sources" class="sources"></ol>
+            <button id="save-button" class="button button-secondary" type="button" disabled>Save research</button>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Local learning prototype. Free API limits apply. Do not enter private information.</p>
+    </footer>
+</body>
+
+</html>

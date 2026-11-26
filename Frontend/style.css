@@ -1,0 +1,300 @@
+/* Whole page: named color variables, so the look is edited in one place. */
+:root {
+    color-scheme: light dark;
+    --bg: #f3f5f9;
+    --surface: #ffffff;
+    --field-bg: #ffffff;
+    --text: #111827;
+    --muted: #4b5563;
+    --border: #e2e8f0;
+    --border-strong: #6b7280;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --on-accent: #ffffff;
+    --accent-tint: rgba(37, 99, 235, 0.08);
+    --notice-bg: #fff7e6;
+    --notice-border: #f59e0b;
+    --notice-text: #6b4204;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px rgba(16, 24, 40, 0.06);
+    --radius: 14px;
+}
+
+/* Whole page in dark mode: swaps the colors above when the device is set to dark. */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0b1120;
+        --surface: #111a2e;
+        --field-bg: #0b1120;
+        --text: #e5e7eb;
+        --muted: #a3adbf;
+        --border: #243049;
+        --border-strong: #64748b;
+        --accent: #60a5fa;
+        --accent-hover: #93c5fd;
+        --on-accent: #0b1120;
+        --accent-tint: rgba(96, 165, 250, 0.14);
+        --notice-bg: #2a2108;
+        --notice-border: #f59e0b;
+        --notice-text: #fcd9a0;
+        --shadow: none;
+    }
+}
+
+/* Every element: box sizes include padding and borders, so nothing overflows. */
+* {
+    box-sizing: border-box;
+}
+
+/* <body>: sets the page background, text color, system font and line spacing. */
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Results <section> while it has "hidden": keeps it invisible until JavaScript shows it. */
+[hidden] {
+    display: none !important;
+}
+
+/* Skip link at the top: parks it off-screen until a keyboard user tabs to it. */
+.skip-link {
+    position: absolute;
+    top: -60px;
+    left: 12px;
+    z-index: 10;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: var(--on-accent);
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Skip link when focused: slides it into view. */
+.skip-link:focus {
+    top: 12px;
+}
+
+/* <header>, <main>, <footer>: one centered column, so lines stay short and readable. */
+.site-header,
+main,
+.site-footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* <header>: adds space above the title. */
+.site-header {
+    padding-top: 48px;
+    padding-bottom: 8px;
+}
+
+/* <h1> in the header: scales the title with the screen and tightens the letters. */
+.site-header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+/* Tagline under the title: muted gray and slightly larger text. */
+.tagline {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+/* <main>: stacks the two cards vertically with an even gap. */
+main {
+    display: grid;
+    gap: 20px;
+    padding-top: 16px;
+    padding-bottom: 48px;
+}
+
+/* Both cards (question form and results): white box, thin border, rounded corners, shadow. */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px;
+}
+
+/* <h2> card titles: sets their size and spacing. */
+.card h2 {
+    margin: 0 0 16px;
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
+/* <h3> "Summary" and "Sources": turns them into small gray uppercase labels. */
+.card h3 {
+    margin: 28px 0 8px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* <label> above the question box: bold, on its own line, with a gap below. */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+/* <textarea id="question">: full width, rounded, visible border, uses the page font. */
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 110px;
+    padding: 12px 14px;
+    background: var(--field-bg);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    font: inherit;
+    resize: vertical;
+}
+
+/* Hint text inside the empty question box: gray. */
+textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.85;
+}
+
+/* Both buttons (Research and Save): shared padding, rounded corners, bold text, hover fade. */
+.button {
+    margin-top: 14px;
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Research button: solid blue with contrasting text. */
+.button-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+/* Research button on hover: darker blue, skipped while the button is disabled. */
+.button-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+/* Save button: outlined and lower emphasis, so Research stays the main action. */
+.button-secondary {
+    margin-top: 24px;
+    background: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* Save button on hover: light blue tint, skipped while disabled. */
+.button-secondary:hover:not(:disabled) {
+    background: var(--accent-tint);
+}
+
+/* Either button while disabled: faded, with a "not allowed" cursor. */
+.button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Links, buttons and the question box: a clear outline when reached by keyboard. */
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Status line under the form: muted text with a minimum height, so the card does not jump. */
+.status {
+    min-height: 1.6em;
+    margin: 14px 0 0;
+    color: var(--muted);
+}
+
+/* "AI can make mistakes" notice: warm highlighted box with a colored left bar. */
+.notice {
+    margin: 0 0 8px;
+    padding: 12px 16px;
+    background: var(--notice-bg);
+    color: var(--notice-text);
+    border-left: 4px solid var(--notice-border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+/* Summary box: keeps the AI's line breaks and wraps long words instead of overflowing. */
+.summary {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+/* Sources list <ol>: leaves room for the numbers. */
+.sources {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+/* Each source <li>: adds vertical spacing between items. */
+.sources li {
+    margin: 8px 0;
+}
+
+/* Source links: accent color, offset underline, wraps long titles. */
+.sources a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+/* <footer>: small, muted, centered note. */
+.site-footer {
+    padding-top: 8px;
+    padding-bottom: 40px;
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+/* Footer text: removes the default paragraph margin. */
+.site-footer p {
+    margin: 0;
+}
+
+/* Phones (600px or narrower): smaller header and card padding, full-width buttons. */
+@media (max-width: 600px) {
+    .site-header {
+        padding-top: 32px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .button {
+        width: 100%;
+    }
+}
+
+/* Visitors who reduce motion: removes the button's color fade. */
+@media (prefers-reduced-motion: reduce) {
+    .button {
+        transition: none;
+    }
+}

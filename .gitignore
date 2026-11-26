@@ -1,0 +1,12 @@
+# API keys
+.env
+.env.*
+!.env.example
+
+# Python files
+__pycache__/
+*.pyc
+.venv/
+
+# Saved research
+research-result.txt
